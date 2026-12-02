@@ -1,7 +1,7 @@
 # Textos fixos do site. Trechos entre colchetes ainda precisam de dados reais.
 gabriella:
   nome: Gabriella
-  sobrenome: "[Sobrenome]"
+  sobrenome: Manciope
   cargo: Copywriter e analista de marketing e conteúdo
   cidade: "[Cidade], [estado]"
   email: "email@exemplo.com"
@@ -9,8 +9,13 @@ gabriella:
   curriculo: "#"
 
   home:
+    # Texto acima do nome, na abertura.
+    intro: Copywriter e analista de marketing e conteúdo. Pego o que a sua empresa precisa dizer e escrevo do jeito que cada canal pede.
+    # Link pequeno da abertura; leva ao formulário de briefing.
+    chamada: Mandar um briefing
+    # Título da seção de ideias, logo abaixo da abertura.
     titulo: Uma ideia. Todos os formatos.
-    intro: Sou Gabriella, copywriter e analista de marketing e conteúdo. Pego o que a sua empresa precisa dizer e escrevo do jeito que cada canal pede.
+    ideiasLegenda: Escolha uma ideia e veja como ela fica em cada formato. Exemplos no estilo dos trabalhos que fiz para clientes da agência.
     sobreResumo: Trabalhei [X anos] numa agência escrevendo para empresas de seis setores diferentes.
 
   trabalhos:

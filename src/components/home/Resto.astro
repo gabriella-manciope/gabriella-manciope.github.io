@@ -1,0 +1,304 @@
+---
+import { getCollection } from 'astro:content';
+import Peca from '../Peca.astro';
+import Briefing from '../Briefing.astro';
+import { url, getPerfil, getTrabalhos } from '../../lib/site';
+
+// Tudo o que vem depois da abertura na home.
+const perfil = await getPerfil();
+const ideias = (await getCollection('ideias')).sort((a, b) => a.data.ordem - b.data.ordem);
+const destaques = (await getTrabalhos()).filter((t) => t.data.destaque).slice(0, 3);
+---
+<section class="fundo-preto" aria-labelledby="destaques-titulo">
+  <div class="conteiner destaques">
+    <div class="destaques__topo">
+      <h2 id="destaques-titulo" class="titulo-secao">Trabalhos em destaque</h2>
+      <a class="link" href={url('trabalhos')}>Ver todos os trabalhos</a>
+    </div>
+    <div class="destaques__grade">
+      {destaques.map((t) => <Peca trabalho={t} />)}
+    </div>
+    <p class="sobre-resumo">
+      {perfil.home.sobreResumo} <a class="link" href={url('sobre')}>Conheça minha trajetória</a>
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="ideias-titulo">
+  <div class="conteiner formatos" data-ideias>
+    <div class="formatos__topo">
+      <div>
+        <h2 id="ideias-titulo" class="titulo-secao">{perfil.home.titulo}</h2>
+        <p class="legenda">{perfil.home.ideiasLegenda}</p>
+      </div>
+      <div class="pilulas" role="group" aria-label="Escolher ideia">
+        {
+          ideias.map((ideia, i) => (
+            <button class="pilula" type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`ideia-${ideia.id}`} data-ideia-botao={ideia.id}>
+              {ideia.data.rotulo}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      ideias.map(({ id, data }, i) => (
+        <div class="painel" id={`ideia-${id}`} data-ideia-painel={id} hidden={i !== 0}>
+          <p class="ideia" data-peca>
+            <span class="ideia__rotulo">A ideia: </span>
+            {data.ideia}
+          </p>
+          <div class="especimes">
+            <figure class="especime e-email" data-peca>
+              <div class="cartao-papel">
+                <p class="miudo">Assunto</p>
+                <p class="assunto">{data.assunto}</p>
+                <p class="miudo">{data.preheader}</p>
+              </div>
+              <figcaption>E-mail</figcaption>
+            </figure>
+            <figure class="especime e-blog" data-peca>
+              <div class="cartao-papel centro">
+                <p class="titulo-blog">{data.blog}</p>
+              </div>
+              <figcaption>Título de blog</figcaption>
+            </figure>
+            <figure class="especime e-post" data-peca>
+              <div class="post">
+                <p>{data.post}</p>
+              </div>
+              <figcaption>Post</figcaption>
+            </figure>
+            <figure class="especime e-push" data-peca>
+              <div class="push">
+                <span class="icone" aria-hidden="true" />
+                <span>
+                  <span class="push__app">{data.app}, agora</span>
+                  <span class="push__texto">{data.notificacao}</span>
+                </span>
+              </div>
+              <figcaption>Notificação</figcaption>
+            </figure>
+            <figure class="especime e-botao" data-peca>
+              <div class="botao-especime">{data.botao}</div>
+              <figcaption>Botão</figcaption>
+            </figure>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<Briefing />
+
+<script>
+  import gsap from 'gsap';
+
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const raiz = document.querySelector<HTMLElement>('[data-ideias]');
+  const botoes = raiz?.querySelectorAll<HTMLButtonElement>('[data-ideia-botao]') ?? [];
+
+  botoes.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      if (botao.getAttribute('aria-pressed') === 'true') return;
+      const id = botao.dataset.ideiaBotao;
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+      raiz?.querySelectorAll<HTMLElement>('[data-ideia-painel]').forEach((p) => {
+        p.hidden = p.dataset.ideiaPainel !== id;
+      });
+      if (reduzir) return;
+      const novo = raiz?.querySelector(`[data-ideia-painel="${id}"]`);
+      const pecas = novo?.querySelectorAll('[data-peca]');
+      if (pecas) {
+        gsap.fromTo(
+          pecas,
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: 0.05, clearProps: 'all' },
+        );
+      }
+    });
+  });
+</script>
+
+<style>
+  .destaques {
+    padding-block: clamp(40px, 6vw, 72px) var(--secao);
+  }
+  .destaques__topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+  .destaques__grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 32px;
+  }
+  .destaques__grade :global(.peca) {
+    grid-column: auto;
+  }
+  @media (max-width: 900px) {
+    .destaques__grade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .sobre-resumo {
+    margin: clamp(48px, 6vw, 72px) 0 0;
+    max-width: 36em;
+    font-size: 1.1875rem;
+  }
+
+  .formatos {
+    padding-block: var(--secao);
+  }
+  .formatos__topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .legenda {
+    max-width: 34em;
+    margin: 12px 0 0;
+    font-size: 1rem;
+    color: var(--rosa-claro);
+  }
+  .ideia {
+    margin: 0 0 32px;
+    padding: 20px 0;
+    border-block: 4px solid var(--preto);
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .ideia__rotulo {
+    font-weight: 500;
+    color: var(--rosa-claro);
+  }
+  .especimes {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .especime {
+    margin: 0;
+    min-width: 0;
+  }
+  .e-email {
+    grid-column: span 5;
+  }
+  .e-blog {
+    grid-column: span 7;
+  }
+  .e-post {
+    grid-column: span 4;
+  }
+  .e-push {
+    grid-column: span 5;
+    align-self: center;
+  }
+  .e-botao {
+    grid-column: span 3;
+    align-self: center;
+  }
+  @media (max-width: 860px) {
+    .especimes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .especime {
+      grid-column: auto;
+    }
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 0.9375rem;
+    color: var(--rosa-claro);
+  }
+  .especime p {
+    margin: 0;
+  }
+  .cartao-papel {
+    min-height: 180px;
+    padding: 24px 28px;
+    border-radius: var(--raio);
+    background: var(--papel);
+    color: var(--preto);
+  }
+  .cartao-papel.centro {
+    display: flex;
+    align-items: center;
+  }
+  .miudo {
+    font-size: 0.875rem;
+    color: var(--cinza-papel);
+  }
+  .assunto {
+    margin: 2px 0 6px !important;
+    font-weight: 800;
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+  .titulo-blog {
+    font-weight: 800;
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .post {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 1;
+    padding: 24px;
+    border-radius: var(--raio);
+    background: var(--azul);
+    font-weight: 800;
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .push {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    border-radius: 22px;
+    background: var(--preto);
+  }
+  .icone {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--vinho);
+  }
+  .push__app {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--rosa);
+  }
+  .push__texto {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .botao-especime {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--papel);
+    color: var(--vinho);
+    font-weight: 800;
+    font-size: 1.125rem;
+    text-align: center;
+  }
+</style>

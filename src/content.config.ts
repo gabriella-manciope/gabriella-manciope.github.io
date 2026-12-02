@@ -90,8 +90,10 @@ const perfil = defineCollection({
       curriculo: z.string(),
       foto: image().optional(),
       home: z.object({
-        titulo: z.string(),
         intro: z.string(),
+        chamada: z.string(),
+        titulo: z.string(),
+        ideiasLegenda: z.string(),
         sobreResumo: z.string(),
       }),
       trabalhos: z.object({

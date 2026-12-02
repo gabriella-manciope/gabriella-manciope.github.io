@@ -8,11 +8,13 @@ import { getPerfil } from '../lib/site';
 interface Props {
   titulo?: string;
   descricao?: string;
+  /** Cabeçalho escondido no topo da página, que aparece ao rolar (usado na home). */
+  cabecalhoFlutuante?: boolean;
 }
 
 const perfil = await getPerfil();
 const nomeCompleto = `${perfil.nome} ${perfil.sobrenome}`;
-const { titulo, descricao = `${perfil.nome}, ${perfil.cargo.toLowerCase()}. ${perfil.home.intro}` } = Astro.props;
+const { titulo, cabecalhoFlutuante = false, descricao =`${perfil.nome}, ${perfil.cargo.toLowerCase()}. ${perfil.home.intro}` } = Astro.props;
 const tituloPagina = titulo ? `${titulo} | ${perfil.nome}` : `${nomeCompleto} | ${perfil.cargo}`;
 ---
 
@@ -38,7 +40,7 @@ const tituloPagina = titulo ? `${titulo} | ${perfil.nome}` : `${nomeCompleto} | 
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <Cabecalho />
+    <Cabecalho flutuante={cabecalhoFlutuante} />
     <main id="conteudo">
       <slot />
     </main>

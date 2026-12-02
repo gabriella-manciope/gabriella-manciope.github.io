@@ -32,12 +32,18 @@
 
 /* O ruído é uma textura parada só no fundo das seções (vinho e preto), atrás do texto. */
 html {
+  /* Sem barra de rolagem visível: a rolagem continua (roda, teclado, toque). */
+  scrollbar-width: none;
   background-color: var(--vinho);
   background-image: url('../assets/ruido.png');
   color: var(--papel);
   font-family: var(--fonte);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -65,6 +71,18 @@ a {
 ::selection {
   background: var(--azul);
   color: var(--papel);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .pular {
