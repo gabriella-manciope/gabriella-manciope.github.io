@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriella: trabalhos, visual B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#F6E9EE}a:hover{color:#FFFFFF}
+.gb-nav a{text-decoration:none;padding:10px 4px;border-bottom:2px solid transparent}
+.gb-nav a:hover,.gb-nav a[aria-current="page"]{border-bottom-color:#F6E9EE}
+.gb-link{color:#8FA6FF;text-underline-offset:5px;text-decoration-thickness:2px}
+.gb-link:hover{color:#B8C6FF}
+.gt-filter{cursor:pointer}
+.gt-filter:hover{border-color:#F6E9EE}
+.gt-piece{text-decoration:none;color:#F6E9EE;display:block}
+.gt-piece:hover .gt-title{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.gt-piece:hover .gt-preview{transform:translateY(-4px)}
+.gt-preview{transition:transform 180ms ease}
+a:focus-visible,button:focus-visible{outline:3px solid #8FA6FF;outline-offset:3px}
+@media (max-width: 900px){.gt-item{grid-column:1 / -1 !important}}
+@media (prefers-reduced-motion: reduce){.gt-preview{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; isolation: isolate; background: #4A0C20; color: #F6E9EE; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 18px; line-height: 1.55;">
+
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: soft-light; opacity: 0.7; z-index: 5;"><filter id="grainBT"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grainBT)"></rect></svg>
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between;">
+<a href="B2-Home.dc.html" style="text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: -0.02em;">Gabriella</a>
+<nav class="gb-nav" aria-label="Páginas" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 500;">
+<a href="B-Trabalhos.dc.html" aria-current="page">Trabalhos</a>
+<a href="B-Sobre.dc.html">Sobre mim</a>
+<a href="B2-Home.dc.html">Briefing</a>
+</nav>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: clamp(32px, 6vw, 80px) clamp(20px, 4vw, 40px) clamp(40px, 6vw, 72px);">
+<h1 style="margin: 0; font-weight: 800; font-size: clamp(56px, 10vw, 168px); line-height: 0.92; letter-spacing: -0.045em;">Trabalhos</h1>
+<div style="margin-top: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between;">
+<p style="margin: 0; max-width: 32em; font-size: clamp(18px, 1.6vw, 21px);">Textos que escrevi na [nome da agência] para empresas de construção, educação, saúde, finanças, varejo e contabilidade. Cada peça abre o case completo, com o pedido, o processo e o resultado.</p>
+<div role="group" aria-label="Filtrar por formato" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+<button class="gt-filter" type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(246, 233, 238, 0.4); font: inherit; font-size: 15px; font-weight: 600; background: {{f.bg}}; color: {{f.fg}};">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #0B0A12;">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 7vw, 88px) clamp(20px, 4vw, 40px) clamp(64px, 9vw, 120px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 32px;">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="7">
+<article class="gt-item" style="grid-column: span {{p.span}}; min-width: 0;">
+<a class="gt-piece" href="B-Case.dc.html">
+
+<sc-if value="{{p.isSite}}" hint-placeholder-val="{{ false }}">
+<div class="gt-preview" style="height: 320px; box-sizing: border-box; background: #F6E9EE; color: #0B0A12; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+<div style="padding: 10px 16px; background: #E5D3DA; font-size: 13px; color: #4F3A43;">{{p.url}}</div>
+<div style="flex: 1; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; gap: 12px;">
+<p style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.08; letter-spacing: -0.02em; max-width: 18ch;">{{p.head}}</p>
+<p style="margin: 0; font-size: 16px; color: #4F3A43;">{{p.sub}}</p>
+<span style="align-self: flex-start; margin-top: 6px; padding: 10px 18px; background: #2C47E6; color: #F6E9EE; border-radius: 999px; font-size: 15px; font-weight: 700;">{{p.cta}}</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{p.isEmail}}" hint-placeholder-val="{{ false }}">
+<div class="gt-preview" style="height: 320px; box-sizing: border-box; background: #F6E9EE; color: #0B0A12; border-radius: 6px; overflow: hidden; padding: 24px;">
+<p style="margin: 0; font-size: 13px; color: #6B5560;">Assunto</p>
+<p style="margin: 2px 0 4px; font-weight: 800; font-size: 20px; line-height: 1.2;">{{p.head}}</p>
+<p style="margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid #DCC8D0; font-size: 14px; color: #6B5560;">{{p.sub}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2A1D23;">{{p.body}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{p.isBlog}}" hint-placeholder-val="{{ false }}">
+<div class="gt-preview" style="height: 320px; box-sizing: border-box; background: #F6E9EE; color: #0B0A12; border-radius: 6px; overflow: hidden; padding: clamp(22px, 3vw, 32px);">
+<p style="margin: 0 0 10px; font-size: 13px; color: #6B5560;">{{p.url}}</p>
+<p style="margin: 0 0 10px; font-weight: 800; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.12; letter-spacing: -0.015em;">{{p.head}}</p>
+<p style="margin: 0 0 14px; font-size: 14px; color: #6B5560;">{{p.sub}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2A1D23;">{{p.body}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{p.isSocial}}" hint-placeholder-val="{{ false }}">
+<div class="gt-preview" style="height: 320px; box-sizing: border-box; background: #2C47E6; color: #F6E9EE; border-radius: 6px; overflow: hidden; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+<p style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.02em;">{{p.head}}</p>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600;"><span>{{p.url}}</span><span>{{p.sub}}</span></p>
+</div>
+</sc-if>
+
+<sc-if value="{{p.isHelp}}" hint-placeholder-val="{{ false }}">
+<div class="gt-preview" style="height: 320px; box-sizing: border-box; background: #F6E9EE; color: #0B0A12; border-radius: 6px; overflow: hidden; padding: clamp(22px, 3vw, 32px);">
+<p style="margin: 0 0 12px; font-size: 13px; color: #6B5560;">{{p.url}}</p>
+<p style="margin: 0 0 14px; font-weight: 800; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15;">{{p.head}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2A1D23; max-width: 40em;">{{p.body}}</p>
+</div>
+</sc-if>
+
+<p style="margin: 18px 0 4px; font-size: 15px; color: #C98FA3;"><strong style="color: #F6E9EE;">{{p.client}}</strong>, {{p.format}}, {{p.year}}</p>
+<h2 class="gt-title" style="margin: 0; font-weight: 800; font-size: clamp(22px, 2vw, 26px); line-height: 1.2; letter-spacing: -0.015em;">{{p.title}}</h2>
+</a>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between;">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch;">Precisa de um texto parecido?</h2>
+<a href="B2-Home.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #2C47E6; color: #F6E9EE; text-decoration: none; font-size: 17px; font-weight: 700;">Mandar um briefing</a>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'Todos' };
+  }
+  renderVals() {
+    var pieces = [
+      { kind: 'site', group: 'Sites', span: 8, client: 'Construtora regional', format: 'site', year: '2025', title: 'Um site que vende apartamento sem prometer o céu', url: 'construtora.com.br/residencial', head: '2 e 3 quartos a 400 metros do metrô', sub: 'Entrega em março de 2027. Condomínio estimado em [valor].', cta: 'Ver plantas e preços' },
+      { kind: 'email', group: 'E-mail', span: 4, client: 'Software de gestão financeira', format: 'régua de e-mails', year: '2024', title: 'Boas-vindas que não parecem robô', head: 'Sua conta está pronta. Falta uma coisa.', sub: 'Conecte o banco em dois minutos e veja seu caixa de hoje.', body: 'Oi, Marina. Sua conta foi criada. Agora, ela está vazia, e é por isso que tudo parece meio sem graça.' },
+      { kind: 'blog', group: 'Blog', span: 6, client: 'Escola de idiomas', format: 'artigo de blog', year: '2025', title: 'Pauta que vira matrícula', url: 'Blog da escola', head: 'Como descobrir seu nível de inglês antes de pagar qualquer curso', sub: '6 minutos de leitura', body: 'Antes de escolher turma, vale saber onde você está. Um teste de dez minutos já separa quem precisa de base de quem só precisa de conversa.' },
+      { kind: 'help', group: 'Central de ajuda', span: 6, client: 'Escritório de contabilidade', format: 'central de ajuda', year: '2023', title: 'Imposto explicado em português', url: 'Central de ajuda, MEI', head: 'Sou MEI. Preciso declarar imposto de renda?', body: 'Depende. A empresa entrega a declaração anual do MEI. Você, como pessoa, pode precisar declarar também. Neste artigo, a conta passo a passo, sem termo técnico.' },
+      { kind: 'email', group: 'E-mail', span: 4, client: 'Rede de clínicas odontológicas', format: 'newsletter', year: '2024', title: 'A newsletter que ninguém manda para o spam', head: 'Fio dental: o mínimo que funciona', sub: 'Edição de março. Leitura de um minuto.', body: 'Ninguém passa fio dental todo dia. Então vamos combinar o mínimo: três vezes por semana, antes de dormir.' },
+      { kind: 'social', group: 'Redes sociais', span: 4, client: 'Escola de idiomas', format: 'carrossel', year: '2025', title: 'Inglês de reunião, sem vergonha', url: '@escola', sub: '1 de 6', head: 'Cinco frases que todo mundo fala errado em reunião em inglês' },
+      { kind: 'site', group: 'Sites', span: 4, client: 'Loja de móveis planejados', format: 'landing page', year: '2024', title: 'Black Friday sem gritar', url: 'loja.com.br/novembro', head: 'Novembro é um bom mês para planejar a cozinha', sub: 'Projeto fechado até 30/11 sai com [desconto].', cta: 'Agendar visita' }
+    ];
+    var self = this;
+    var current = this.state.filter;
+    var labels = ['Todos', 'Sites', 'Blog', 'E-mail', 'Redes sociais', 'Central de ajuda'];
+    var filters = labels.map(function (l) {
+      var on = l === current;
+      return { label: l, pressed: on, bg: on ? '#F6E9EE' : 'transparent', fg: on ? '#4A0C20' : '#F6E9EE', pick: function () { self.setState({ filter: l }); } };
+    });
+    var shown = pieces.filter(function (p) { return current === 'Todos' || p.group === current; }).map(function (p) {
+      return Object.assign({}, p, {
+        span: current === 'Todos' ? p.span : 6,
+        isSite: p.kind === 'site', isEmail: p.kind === 'email', isBlog: p.kind === 'blog', isSocial: p.kind === 'social', isHelp: p.kind === 'help'
+      });
+    });
+    return { filters: filters, shown: shown };
+  }
+}
+</script>
+</body>
+</html>

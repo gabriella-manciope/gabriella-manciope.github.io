@@ -1,0 +1,67 @@
+---
+import { url, getPerfil } from '../lib/site';
+
+const perfil = await getPerfil();
+const atual = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  { rotulo: 'Trabalhos', href: url('trabalhos') },
+  { rotulo: 'Sobre mim', href: url('sobre') },
+  { rotulo: 'Briefing', href: `${url('')}#briefing`.replace('//#', '/#') },
+];
+const ehAtual = (href: string) => atual !== '' && (atual === href || atual.startsWith(`${href}/`));
+---
+
+<header class="cabecalho conteiner">
+  <a class="marca" href={url('')}>{perfil.nome}</a>
+  <nav aria-label="Páginas">
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} aria-current={ehAtual(l.href) ? 'page' : undefined}>
+              {l.rotulo}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 28px;
+  }
+  .marca {
+    font-weight: 900;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  nav a {
+    display: inline-block;
+    padding: 10px 2px;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    border-bottom-color: var(--papel);
+  }
+</style>

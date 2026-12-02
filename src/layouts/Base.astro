@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { getPerfil } from '../lib/site';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const perfil = await getPerfil();
+const nomeCompleto = `${perfil.nome} ${perfil.sobrenome}`;
+const { titulo, descricao = `${perfil.nome}, ${perfil.cargo.toLowerCase()}. ${perfil.home.intro}` } = Astro.props;
+const tituloPagina = titulo ? `${titulo} | ${perfil.nome}` : `${nomeCompleto} | ${perfil.cargo}`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloPagina}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#4a0c20" />
+    <meta property="og:title" content={tituloPagina} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anima');
+        setTimeout(function () {
+          document.documentElement.classList.remove('anima');
+        }, 3500);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+    <div class="cursor" aria-hidden="true"><span class="cursor__rotulo"></span></div>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

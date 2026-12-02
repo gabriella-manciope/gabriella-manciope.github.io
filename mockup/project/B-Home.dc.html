@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriella: home, direção B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#F6E9EE}a:hover{color:#FFFFFF}
+.gb-nav a{text-decoration:none;padding:10px 4px;border-bottom:2px solid transparent}
+.gb-nav a:hover{border-bottom-color:#F6E9EE}
+.gb-del{color:#C98FA3;text-decoration:line-through;text-decoration-thickness:0.07em;text-decoration-color:#F6E9EE}
+.gb-ins{background:#2C47E6;color:#F6E9EE;text-decoration:none;padding:0 0.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gb-toggle{cursor:pointer}
+.gb-toggle:hover{background:#F6E9EE;color:#4A0C20}
+.gb-link{color:#8FA6FF;text-underline-offset:5px;text-decoration-thickness:2px}
+.gb-link:hover{color:#B8C6FF}
+.gb-field{background:transparent;border:0;border-bottom:2px solid rgba(246,233,238,0.45);color:#F6E9EE;font:inherit;font-size:18px;padding:10px 0;width:100%;box-sizing:border-box}
+.gb-field:focus{outline:none;border-bottom-color:#8FA6FF}
+.gb-submit{cursor:pointer}
+.gb-submit:hover{background:#4361FF}
+a:focus-visible,button:focus-visible{outline:3px solid #8FA6FF;outline-offset:3px}
+</style>
+</helmet>
+<div style="position: relative; isolation: isolate; background: #4A0C20; color: #F6E9EE; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 18px; line-height: 1.55;">
+
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: soft-light; opacity: 0.7; z-index: 5;"><filter id="grainB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grainB)"></rect></svg>
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between;">
+<a href="#topo" style="text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: -0.02em;">Gabriella</a>
+<nav class="gb-nav" aria-label="Seções" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 500;">
+<a href="#trabalhos">Trabalhos</a>
+<a href="#sobre">Sobre</a>
+<a href="#briefing">Briefing</a>
+</nav>
+</header>
+
+<section id="topo" style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 7vw, 96px) clamp(20px, 4vw, 40px) clamp(64px, 9vw, 128px);">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: clamp(28px, 4vw, 44px);">
+<button class="gb-toggle" type="button" onClick="{{toggle}}" aria-pressed="{{showEdits}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #F6E9EE; background: transparent; color: #F6E9EE; font: inherit; font-size: 16px; font-weight: 700;">{{toggleLabel}}</button>
+<span style="font-size: 15px; color: #E3B9C7;">{{toggleHint}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start;">
+<h1 style="flex: 1 1 640px; min-width: 0; margin: 0; font-weight: 800; font-size: clamp(44px, 7vw, 112px); line-height: 1.04; letter-spacing: -0.035em;">
+<sc-if value="{{showEdits}}" hint-placeholder-val="{{ true }}">Eu <del class="gb-del">produzo conteúdo estratégico</del> <ins class="gb-ins">escrevo textos</ins> que <del class="gb-del">geram engajamento</del> <ins class="gb-ins">as pessoas leem até o fim</ins>.</sc-if>
+<sc-if value="{{showFinal}}" hint-placeholder-val="{{ false }}">Eu escrevo textos que as pessoas leem até o fim.</sc-if>
+</h1>
+<sc-if value="{{showEdits}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="Comentário de revisão" style="flex: 0 1 300px; margin-top: 12px; padding: 18px 20px; background: #0B0A12; border-left: 4px solid #2C47E6; font-size: 16px; line-height: 1.5;">
+<p style="margin: 0 0 6px; font-weight: 700;">Gabriella comentou</p>
+<p style="margin: 0; color: #E3B9C7;">Cortei o jargão. Ninguém procura “conteúdo estratégico”. Procura alguém que escreva bem.</p>
+</aside>
+</sc-if>
+</div>
+<div style="margin-top: clamp(48px, 7vw, 80px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between;">
+<p style="margin: 0; max-width: 34em; font-size: clamp(18px, 1.6vw, 22px);">Copywriter e analista de marketing e conteúdo. Escrevo sites, artigos, e-mails e o que mais precisar de palavras, e reviso até sobrar só o que funciona.</p>
+<a class="gb-link" href="#trabalhos" style="font-size: 20px; font-weight: 700;">Ver os trabalhos</a>
+</div>
+</section>
+
+<section id="trabalhos" style="background: #0B0A12;">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 40px);">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: clamp(32px, 5vw, 56px);">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;">O pedido e a entrega</h2>
+<p style="margin: 0; max-width: 26em; color: #C98FA3; font-size: 16px;">Seis trabalhos feitos na [nome da agência]. Cada um começa com o que o cliente pediu e termina com o que eu escrevi.</p>
+</div>
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="6">
+<article style="display: flex; flex-wrap: wrap; gap: 20px 48px; padding: clamp(28px, 4vw, 44px) 0; border-top: 4px solid #4A0C20;">
+<div style="flex: 0 0 240px; display: flex; flex-direction: column; gap: 4px; font-size: 16px;">
+<span style="font-weight: 700;">{{p.client}}</span>
+<span style="color: #C98FA3;">{{p.format}}, {{p.year}}</span>
+</div>
+<div style="flex: 1 1 640px; min-width: 0;">
+<h3 style="margin: 0 0 20px; font-weight: 800; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em;">{{p.title}}</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px;">
+<div style="flex: 1 1 280px; min-width: 0;">
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #C98FA3;">O pedido</p>
+<p style="margin: 0; color: #D9C4CC; font-size: 17px;">{{p.ask}}</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0;">
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #8FA6FF;">A entrega</p>
+<p style="margin: 0; font-size: 17px;">{{p.delivery}}</p>
+</div>
+</div>
+<a class="gb-link" href="B-Case.dc.html" style="display: inline-block; margin-top: 20px; font-size: 17px; font-weight: 700;">Ler o case</a>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="sobre" style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 48px 80px;">
+<div style="flex: 1 1 520px; min-width: 0;">
+<h2 style="margin: 0 0 28px; font-weight: 800; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;">Sobre</h2>
+<p style="margin: 0 0 18px; max-width: 34em; font-size: 20px;">Sou Gabriella. Passei [X anos] numa agência escrevendo para empresas que não tinham nada em comum: uma construtora numa semana, uma clínica na outra, um software financeiro no meio.</p>
+<p style="margin: 0; max-width: 34em; font-size: 20px;">Aprendi a mudar de voz sem perder o rumo. O método é o mesmo para qualquer assunto: entender o que o leitor quer saber e cortar todo o resto.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0;">
+<h3 style="margin: 0 0 12px; font-size: 17px; font-weight: 700; color: #E3B9C7;">O que eu escrevo</h3>
+<ul style="margin: 0; padding: 0; list-style: none; font-size: 19px; font-weight: 600;">
+<li style="padding: 14px 0; border-top: 2px solid rgba(246, 233, 238, 0.25);">Sites e landing pages</li>
+<li style="padding: 14px 0; border-top: 2px solid rgba(246, 233, 238, 0.25);">Artigos de blog e SEO</li>
+<li style="padding: 14px 0; border-top: 2px solid rgba(246, 233, 238, 0.25);">E-mail marketing e newsletters</li>
+<li style="padding: 14px 0; border-top: 2px solid rgba(246, 233, 238, 0.25);">Posts para redes sociais</li>
+<li style="padding: 14px 0; border-top: 2px solid rgba(246, 233, 238, 0.25); border-bottom: 2px solid rgba(246, 233, 238, 0.25);">Centrais de ajuda e textos de interface</li>
+</ul>
+</div>
+</section>
+
+<section id="briefing" style="background: #0B0A12;">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 40px) 40px; display: flex; flex-wrap: wrap; gap: 48px 80px;">
+<div style="flex: 1 1 420px; min-width: 0;">
+<h2 style="margin: 0 0 20px; font-weight: 800; font-size: clamp(40px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.035em;">Me manda o <ins class="gb-ins">briefing</ins>.</h2>
+<p style="margin: 0 0 28px; max-width: 26em; color: #D9C4CC;">Conta o que você precisa, para quando, e para quem é o texto. Respondo em até dois dias úteis.</p>
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 17px; font-weight: 700;">
+<a class="gb-link" href="mailto:email@exemplo.com">[e-mail da Gabriella]</a>
+<a class="gb-link" href="#briefing">LinkedIn</a>
+<a class="gb-link" href="#briefing">Currículo em PDF</a>
+</p>
+</div>
+<form aria-label="Enviar briefing" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700; color: #E3B9C7;">Seu nome<input class="gb-field" type="text" name="nome" autocomplete="name"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700; color: #E3B9C7;">Seu e-mail<input class="gb-field" type="email" name="email" autocomplete="email"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700; color: #E3B9C7;">O que você precisa<textarea class="gb-field" name="pedido" rows="3" style="resize: vertical;"></textarea></label>
+<button class="gb-submit" type="button" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: #2C47E6; color: #F6E9EE; font: inherit; font-size: 17px; font-weight: 700;">Enviar briefing</button>
+</form>
+</div>
+<footer style="max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 40px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 15px; color: #C98FA3;">
+<span>Gabriella [Sobrenome], 2026</span>
+<span>Copywriter e analista de marketing e conteúdo</span>
+</footer>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { showEdits: true };
+  }
+  renderVals() {
+    var self = this;
+    var on = this.state.showEdits;
+    return {
+      showEdits: on,
+      showFinal: !on,
+      toggleLabel: on ? 'Ver versão final' : 'Mostrar revisões',
+      toggleHint: on ? 'Você está vendo o rascunho com as revisões.' : 'Você está vendo o texto que foi publicado.',
+      toggle: function () { self.setState({ showEdits: !on }); },
+      projects: [
+        { client: 'Construtora regional', format: 'Site', year: '2025', title: 'Um site que vende apartamento sem prometer o céu', ask: 'Um site novo para o lançamento, com o texto de sempre: qualidade, conforto, localização privilegiada.', delivery: 'Reescrevi todas as páginas com o que o comprador pergunta no plantão: metragem, prazo, condomínio, o que tem a dez minutos a pé.' },
+        { client: 'Escola de idiomas', format: 'Blog', year: '2025', title: 'Pauta que vira matrícula', ask: 'Aparecer no Google para quem procura curso de inglês na região.', delivery: 'Calendário editorial e artigos que respondem dúvidas reais, cada um levando para a aula experimental.' },
+        { client: 'Software de gestão financeira', format: 'E-mail', year: '2024', title: 'Boas-vindas que não parecem robô', ask: 'Fazer quem cria conta no teste grátis conectar o banco.', delivery: 'Régua de cinco e-mails, uma ação por e-mail, com assuntos que já dizem qual é.' },
+        { client: 'Rede de clínicas odontológicas', format: 'Newsletter', year: '2024', title: 'A newsletter que ninguém manda para o spam', ask: 'Uma newsletter que os pacientes abrissem.', delivery: 'Edição mensal curta, com uma dica útil e um lembrete de consulta, sem cara de propaganda.' },
+        { client: 'Loja de móveis planejados', format: 'Landing page', year: '2024', title: 'Black Friday sem gritar', ask: 'Landing page e e-mails para a campanha de novembro.', delivery: 'Textos que falam de prazo de entrega e de medida, não de “imperdível”.' },
+        { client: 'Escritório de contabilidade', format: 'Central de ajuda', year: '2023', title: 'Imposto explicado em português', ask: 'Diminuir as mesmas perguntas que chegavam todo dia no WhatsApp.', delivery: 'Artigos curtos, um por dúvida, escritos para quem não fala contabilês.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TextoAnimado from '../../components/TextoAnimado.astro';
+import Amostra from '../../components/Amostra.astro';
+import { url, getTrabalhos, ROTULO_FORMATO, type Trabalho } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const trabalhos = await getTrabalhos();
+  return trabalhos.map((trabalho, i) => ({
+    params: { slug: trabalho.id },
+    props: { trabalho, proximo: trabalhos[(i + 1) % trabalhos.length] },
+  }));
+}
+
+interface Props {
+  trabalho: Trabalho;
+  proximo: Trabalho;
+}
+const { trabalho, proximo } = Astro.props;
+const { titulo, cliente, formato, ano, pedido, entrega, resultado, revisoes } = trabalho.data;
+const { Content } = await render(trabalho);
+---
+
+<Base titulo={titulo} descricao={`${cliente}: ${entrega}`}>
+  <article>
+    <header class="conteiner topo">
+      <a class="voltar" href={url('trabalhos')}>Todos os trabalhos</a>
+      <p class="meta" data-entrada-depois>
+        <strong>{cliente}</strong>, {ROTULO_FORMATO[formato].toLowerCase()}, {ano}
+      </p>
+      <h1 class="titulo-caso" data-entrada><TextoAnimado texto={titulo} /></h1>
+      <div class="resumo" data-entrada-depois>
+        <div>
+          <h2>O pedido</h2>
+          <p>{pedido}</p>
+        </div>
+        <div>
+          <h2>O que eu fiz</h2>
+          <p>{entrega}</p>
+        </div>
+        {
+          resultado && (
+            <div>
+              <h2>Resultado</h2>
+              <p>{resultado}</p>
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <section class="fundo-preto">
+      <div class="conteiner secao corpo">
+        <div class="corpo__amostra">
+          <Amostra trabalho={trabalho} grande />
+        </div>
+        <div class="texto-longo">
+          <Content />
+        </div>
+      </div>
+
+      {
+        revisoes.length > 0 && (
+          <div class="conteiner revisoes">
+            <h2 class="titulo-secao">Antes e depois</h2>
+            <p class="suave revisoes__legenda">
+              O que saiu está riscado. O que entrou está marcado em azul. Embaixo de cada trecho, o motivo da mudança.
+            </p>
+            {revisoes.map((r) => (
+              <div class="revisao">
+                <p class="revisao__trecho">{r.trecho}</p>
+                <div>
+                  <p class="revisao__texto">
+                    <del>{r.antes}</del> <ins>{r.depois}</ins>
+                  </p>
+                  <p class="revisao__motivo">{r.motivo}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </section>
+
+    <nav class="conteiner secao proximo" aria-label="Próximo trabalho">
+      <p class="suave">Próximo trabalho</p>
+      <a href={url(`trabalhos/${proximo.id}`)} data-cursor="Ver">{proximo.data.titulo}</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .topo {
+    padding-block: clamp(16px, 3vw, 40px) clamp(56px, 8vw, 104px);
+  }
+  .voltar {
+    display: inline-block;
+    margin-bottom: clamp(32px, 5vw, 64px);
+    font-size: 1rem;
+    text-underline-offset: 4px;
+  }
+  .meta {
+    margin: 0 0 16px;
+    font-size: 1.0625rem;
+    color: var(--rosa-claro);
+  }
+  .meta strong {
+    color: var(--papel);
+  }
+  .titulo-caso {
+    max-width: 15ch;
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(44px, 7vw, 112px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 56px;
+    margin-top: clamp(40px, 6vw, 72px);
+  }
+  .resumo > div {
+    flex: 1 1 300px;
+    min-width: 0;
+    max-width: 30em;
+  }
+  .resumo h2 {
+    margin: 0 0 8px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--rosa-claro);
+  }
+  .resumo p {
+    margin: 0;
+  }
+
+  .corpo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+    align-items: flex-start;
+  }
+  .corpo__amostra {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+  .corpo .texto-longo {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  .revisoes {
+    padding-bottom: var(--secao);
+  }
+  .revisoes__legenda {
+    max-width: 34em;
+    margin: 12px 0 clamp(32px, 5vw, 56px);
+  }
+  .revisao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 48px;
+    padding: 32px 0;
+    border-top: 4px solid var(--vinho);
+  }
+  .revisao:last-child {
+    border-bottom: 4px solid var(--vinho);
+  }
+  .revisao > div {
+    flex: 1 1 600px;
+    min-width: 0;
+  }
+  .revisao__trecho {
+    flex: 0 0 160px;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rosa);
+  }
+  .revisao__texto {
+    margin: 0 0 14px;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    line-height: 1.35;
+  }
+  del {
+    color: var(--rosa);
+    text-decoration-thickness: 0.07em;
+    text-decoration-color: var(--papel);
+  }
+  ins {
+    background: var(--azul);
+    color: var(--papel);
+    text-decoration: none;
+    padding: 0 0.1em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .revisao__motivo {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--rosa-claro);
+  }
+
+  .proximo p {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+  .proximo a {
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--azul-claro);
+    text-underline-offset: 8px;
+    text-decoration-thickness: 3px;
+  }
+  .proximo a:hover {
+    color: var(--azul-claro-hover);
+  }
+</style>

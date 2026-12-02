@@ -1,0 +1,28 @@
+---
+import { getPerfil } from '../lib/site';
+
+const perfil = await getPerfil();
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape fundo-preto">
+  <div class="conteiner">
+    <span>{perfil.nome} {perfil.sobrenome}, {ano}</span>
+    <span>{perfil.cargo}</span>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    color: var(--rosa);
+    font-size: 0.9375rem;
+  }
+  .conteiner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
+    padding-block: 40px;
+    border-top: 2px solid rgb(246 233 238 / 0.12);
+  }
+</style>

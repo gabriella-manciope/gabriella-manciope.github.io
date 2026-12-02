@@ -1,0 +1,130 @@
+---
+import { getPerfil } from '../lib/site';
+
+const perfil = await getPerfil();
+const { email, linkedin, curriculo, briefing } = perfil;
+---
+
+<section id="briefing" class="fundo-preto" aria-labelledby="briefing-titulo">
+  <div class="conteiner secao briefing">
+    <div class="texto">
+      <h2 id="briefing-titulo" class="titulo-briefing">{briefing.titulo}</h2>
+      <p class="apoio">{briefing.texto}</p>
+      <p class="contatos">
+        <a class="link" href={`mailto:${email}`}>{email}</a>
+        <a class="link" href={linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="link" href={curriculo}>Currículo em PDF</a>
+      </p>
+    </div>
+    <!-- Sem servidor no GitHub Pages: o formulário monta um e-mail pronto no programa de e-mail de quem envia. -->
+    <form class="formulario" action={`mailto:${email}`} method="post" enctype="text/plain" data-briefing data-email={email}>
+      <label>
+        Seu nome
+        <input type="text" name="nome" autocomplete="name" required />
+      </label>
+      <label>
+        Seu e-mail
+        <input type="email" name="email" autocomplete="email" required />
+      </label>
+      <label>
+        O que você precisa dizer
+        <textarea name="pedido" rows="4" required></textarea>
+      </label>
+      <button class="botao" type="submit">Enviar briefing</button>
+      <p class="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-briefing]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dados = new FormData(form);
+      const nome = String(dados.get('nome') ?? '').trim();
+      const assunto = `Briefing de ${nome}`;
+      const corpo = `${dados.get('pedido')}\n\n${nome}\n${dados.get('email')}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+      const aviso = form.querySelector('.aviso');
+      if (aviso) aviso.textContent = 'Abrimos seu programa de e-mail com o briefing pronto. É só enviar.';
+    });
+  });
+</script>
+
+<style>
+  .briefing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 80px;
+  }
+  .texto {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  .titulo-briefing {
+    margin: 0 0 20px;
+    font-weight: 800;
+    font-size: clamp(40px, 5.6vw, 84px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .apoio {
+    margin: 0 0 28px;
+    max-width: 26em;
+    color: var(--texto-suave);
+  }
+  .contatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+  .formulario {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--rosa-claro);
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 2px solid rgb(246 233 238 / 0.45);
+    background: transparent;
+    color: var(--papel);
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 400;
+    transition: border-color 0.15s;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-bottom-color: var(--azul-claro);
+  }
+  .botao {
+    align-self: flex-start;
+  }
+  .aviso {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--rosa-claro);
+  }
+  .aviso:empty {
+    display: none;
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+// Quebra o texto em palavras para a animação de abertura.
+// O elemento pai precisa ter o atributo data-entrada.
+interface Props {
+  texto: string;
+}
+const palavras = Astro.props.texto.split(/\s+/).filter(Boolean);
+---
+
+{
+  palavras.map((p, i) => (
+    <>
+      <span class="palavra">
+        <span>{p}</span>
+      </span>
+      {i < palavras.length - 1 ? ' ' : ''}
+    </>
+  ))
+}

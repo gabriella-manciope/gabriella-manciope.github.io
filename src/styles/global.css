@@ -1,0 +1,332 @@
+:root {
+  --vinho: #4a0c20;
+  --preto: #0b0a12;
+  --azul: #2c47e6;
+  --azul-hover: #4361ff;
+  --azul-claro: #8fa6ff;
+  --azul-claro-hover: #b8c6ff;
+  --papel: #f6e9ee;
+  --rosa: #c98fa3;
+  --rosa-claro: #e3b9c7;
+  --texto-suave: #d9c4cc;
+  --tinta-papel: #2a1d23;
+  --cinza-papel: #6b5560;
+  --linha-papel: #dcc8d0;
+
+  --fonte: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --largura: 1280px;
+  --margem: clamp(20px, 4vw, 40px);
+  --secao: clamp(56px, 8vw, 104px);
+  --raio: 6px;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* O ruído é uma textura parada só no fundo das seções (vinho e preto), atrás do texto. */
+html {
+  background-color: var(--vinho);
+  background-image: url('../assets/ruido.png');
+  color: var(--papel);
+  font-family: var(--fonte);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--azul);
+  color: var(--papel);
+}
+
+.pular {
+  position: absolute;
+  left: var(--margem);
+  top: -100px;
+  z-index: 70;
+  padding: 12px 18px;
+  background: var(--papel);
+  color: var(--vinho);
+  font-weight: 700;
+  border-radius: 999px;
+}
+.pular:focus {
+  top: 16px;
+}
+
+/* Estrutura */
+.conteiner {
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+.secao {
+  padding-block: var(--secao);
+}
+.fundo-preto {
+  background-color: var(--preto);
+  background-image: url('../assets/ruido.png');
+}
+
+/* Tipografia */
+.titulo-gigante {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(52px, 9vw, 152px);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+.titulo-secao {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.titulo-medio {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.intro {
+  margin: 0;
+  max-width: 32em;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+}
+.suave {
+  color: var(--rosa);
+}
+
+/* Palavras que entram na abertura */
+.palavra {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.palavra > span {
+  display: inline-block;
+}
+html.anima [data-entrada] .palavra > span {
+  transform: translateY(108%);
+}
+html.anima [data-entrada-depois] {
+  opacity: 0;
+}
+
+/* Links e botões */
+.link {
+  color: var(--azul-claro);
+  font-weight: 700;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.link:hover {
+  color: var(--azul-claro-hover);
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--azul);
+  color: var(--papel);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.botao:hover {
+  background: var(--azul-hover);
+}
+.pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pilula {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid rgb(246 233 238 / 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--papel);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.pilula:hover {
+  border-color: var(--papel);
+}
+.pilula[aria-pressed='true'] {
+  background: var(--papel);
+  border-color: var(--papel);
+  color: var(--vinho);
+}
+
+/* Texto longo dos cases (markdown) */
+.texto-longo {
+  max-width: 36em;
+  font-size: 1.1875rem;
+}
+.texto-longo > :first-child {
+  margin-top: 0;
+}
+.texto-longo h2 {
+  margin: 2.2em 0 0.6em;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.texto-longo p {
+  margin: 0 0 1.1em;
+}
+.texto-longo ul {
+  margin: 0 0 1.2em;
+  padding: 0;
+  list-style: none;
+}
+.texto-longo li {
+  padding: 14px 0;
+  border-top: 2px solid rgb(246 233 238 / 0.18);
+}
+.texto-longo li:last-child {
+  border-bottom: 2px solid rgb(246 233 238 / 0.18);
+}
+.texto-longo strong {
+  color: var(--rosa-claro);
+}
+.texto-longo blockquote {
+  margin: 1.5em 0;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--papel);
+  color: var(--tinta-papel);
+  border-radius: var(--raio);
+  font-size: 1.0625rem;
+}
+.texto-longo blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Cursor personalizado (só com mouse) */
+.cursor {
+  display: none;
+}
+html.tem-cursor,
+html.tem-cursor a,
+html.tem-cursor button,
+html.tem-cursor label,
+html.tem-cursor summary {
+  cursor: none;
+}
+html.tem-cursor input,
+html.tem-cursor textarea {
+  cursor: text;
+}
+html.tem-cursor .cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--azul-claro);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition:
+    width 0.25s,
+    height 0.25s,
+    margin 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    opacity 0.2s;
+  border: 2px solid transparent;
+}
+html.tem-cursor .cursor.visivel {
+  opacity: 1;
+}
+.cursor[data-estado='link'] {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  background: transparent;
+  border-color: var(--azul-claro);
+}
+.cursor[data-estado='rotulo'] {
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  background: var(--azul);
+}
+html.tem-cursor .cursor[data-estado='texto'] {
+  opacity: 0;
+}
+.cursor__rotulo {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--papel);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cursor[data-estado='rotulo'] .cursor__rotulo {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

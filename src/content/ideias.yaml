@@ -1,0 +1,36 @@
+﻿# Exemplos da seção "Escolha uma ideia" da home. A primeira aparece selecionada.
+escola-de-idiomas:
+  ordem: 1
+  rotulo: Escola de idiomas
+  app: Escola de idiomas
+  ideia: A primeira aula é grátis.
+  assunto: Sua primeira aula é por nossa conta
+  preheader: Escolha o horário. A gente descobre seu nível junto.
+  blog: Como descobrir seu nível de inglês antes de pagar qualquer curso
+  post: Ninguém aprende inglês na primeira aula. Mas dá para saber se vai gostar.
+  notificacao: Sua aula experimental está reservada para quinta, às 19h.
+  botao: Agendar aula grátis
+
+software-financeiro:
+  ordem: 2
+  rotulo: Software financeiro
+  app: App financeiro
+  ideia: Conectar o banco é o que faz o sistema funcionar.
+  assunto: Sua conta está pronta. Falta uma coisa.
+  preheader: Conecte o banco em dois minutos e veja seu caixa de hoje.
+  blog: O que acontece com seus dados quando você conecta o banco a um app
+  post: Planilha de fluxo de caixa dá trabalho. Conectar o banco leva dois minutos.
+  notificacao: "Falta um passo: conecte seu banco e veja o saldo de hoje."
+  botao: Conectar meu banco
+
+clinica-odontologica:
+  ordem: 3
+  rotulo: Clínica odontológica
+  app: Clínica
+  ideia: Faz tempo que você não vem ao dentista.
+  assunto: Seis meses passam rápido
+  preheader: Sua limpeza está na hora. Tem horário sábado de manhã.
+  blog: De quanto em quanto tempo eu preciso mesmo ir ao dentista?
+  post: Dentista não é só para quando dói. É para não doer.
+  notificacao: Tem horário amanhã às 8h na unidade Centro. Quer reservar?
+  botao: Marcar limpeza

@@ -1,0 +1,243 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import TextoAnimado from '../components/TextoAnimado.astro';
+import { url, getPerfil } from '../lib/site';
+
+const perfil = await getPerfil();
+const { sobre } = perfil;
+---
+
+<Base titulo="Sobre mim" descricao={sobre.intro}>
+  <section class="conteiner abertura">
+    <div class="abertura__texto">
+      <h1 class="titulo-gigante" data-entrada><TextoAnimado texto={sobre.titulo} /></h1>
+      <p class="intro" data-entrada-depois>{sobre.intro}</p>
+    </div>
+    <figure class="foto" data-entrada-depois>
+      {
+        perfil.foto ? (
+          <Image src={perfil.foto} alt={`Foto de ${perfil.nome}`} widths={[400, 760]} sizes="380px" />
+        ) : (
+          <div class="foto__vazia">Espaço para a foto, retrato vertical 4:5</div>
+        )
+      }
+      <figcaption>{perfil.cidade}</figcaption>
+    </figure>
+  </section>
+
+  <section class="fundo-preto">
+    <div class="conteiner secao">
+      <div class="historia">
+        <h2 class="titulo-medio">Como cheguei aqui</h2>
+        <div class="historia__texto">
+          {sobre.historia.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <h2 class="titulo-medio servicos__titulo">O que eu faço</h2>
+      <ul class="servicos">
+        {
+          sobre.servicos.map((s) => (
+            <li>
+              <h3>{s.nome}</h3>
+              <p>{s.descricao}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="conteiner secao duas-colunas">
+    <div>
+      <h2 class="titulo-medio">Trajetória</h2>
+      <ol class="trajetoria">
+        {
+          sobre.trajetoria.map((t) => (
+            <li>
+              <span class="periodo">{t.periodo}</span>
+              <span>
+                <strong>{t.cargo}</strong>
+                {t.lugar}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div>
+      <h2 class="titulo-medio">Ferramentas</h2>
+      <ul class="ferramentas">
+        {sobre.ferramentas.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="fundo-preto">
+    <div class="conteiner secao fim">
+      <h2 class="titulo-secao">Tem um texto para escrever?</h2>
+      <div class="fim__acoes">
+        <a class="botao" href={`${url('')}#briefing`}>Mandar um briefing</a>
+        <a class="link" href={url('trabalhos')}>Ver trabalhos</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .abertura {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+    align-items: flex-end;
+    padding-block: clamp(32px, 6vw, 80px) clamp(64px, 9vw, 120px);
+  }
+  .abertura__texto {
+    flex: 1 1 560px;
+    min-width: 0;
+  }
+  .abertura h1 {
+    margin-bottom: clamp(24px, 4vw, 40px);
+    font-size: clamp(52px, 8.4vw, 136px);
+  }
+  .foto {
+    flex: 0 1 380px;
+    margin: 0;
+  }
+  .foto img,
+  .foto__vazia {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--raio);
+  }
+  .foto__vazia {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    border: 2px dashed rgb(246 233 238 / 0.4);
+    background: var(--preto);
+    color: var(--rosa);
+    font-size: 1rem;
+    text-align: center;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: var(--rosa-claro);
+  }
+
+  .historia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 80px;
+    margin-bottom: clamp(64px, 9vw, 112px);
+  }
+  .historia h2 {
+    flex: 0 0 300px;
+  }
+  .historia__texto {
+    flex: 1 1 520px;
+    min-width: 0;
+    max-width: 36em;
+    font-size: 1.25rem;
+  }
+  .historia__texto p {
+    margin: 0 0 20px;
+  }
+  .servicos__titulo {
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+  .servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 0 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .servicos li {
+    padding: 24px 0 32px;
+    border-top: 4px solid var(--vinho);
+  }
+  .servicos h3 {
+    margin: 0 0 8px;
+    font-size: 1.375rem;
+    font-weight: 800;
+  }
+  .servicos p {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--texto-suave);
+  }
+
+  .duas-colunas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px 80px;
+  }
+  .duas-colunas > div {
+    flex: 1 1 400px;
+    min-width: 0;
+  }
+  .duas-colunas h2 {
+    margin-bottom: 28px;
+  }
+  .trajetoria {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .trajetoria li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    padding: 20px 0;
+    border-top: 2px solid rgb(246 233 238 / 0.25);
+  }
+  .trajetoria li:last-child {
+    border-bottom: 2px solid rgb(246 233 238 / 0.25);
+  }
+  .periodo {
+    flex: 0 0 140px;
+    color: var(--rosa-claro);
+  }
+  .trajetoria strong {
+    display: block;
+    font-size: 1.25rem;
+  }
+  .ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ferramentas li {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--preto);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .fim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .fim h2 {
+    max-width: 13ch;
+    font-size: clamp(40px, 5.6vw, 84px);
+  }
+  .fim__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+  }
+</style>

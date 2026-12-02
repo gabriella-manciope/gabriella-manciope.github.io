@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import TextoAnimado from '../components/TextoAnimado.astro';
+import { url } from '../lib/site';
+---
+
+<Base titulo="Página não encontrada">
+  <section class="conteiner secao">
+    <h1 class="titulo-gigante" data-entrada><TextoAnimado texto="Esta página saiu na revisão." /></h1>
+    <p class="intro texto" data-entrada-depois>
+      O endereço pode ter mudado. Os trabalhos continuam todos aqui:
+      <a class="link" href={url('trabalhos')}>ver trabalhos</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    max-width: 12ch;
+  }
+  .texto {
+    margin-top: 32px;
+  }
+</style>

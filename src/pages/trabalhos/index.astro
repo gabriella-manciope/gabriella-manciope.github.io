@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import TextoAnimado from '../../components/TextoAnimado.astro';
+import Peca from '../../components/Peca.astro';
+import { url, getTrabalhos, getPerfil, grupoDe, GRUPOS } from '../../lib/site';
+
+const perfil = await getPerfil();
+const trabalhos = await getTrabalhos();
+const presentes = GRUPOS.filter((g) => trabalhos.some((t) => grupoDe(t.data.formato) === g));
+---
+
+<Base titulo="Trabalhos" descricao="Sites, artigos, e-mails, posts e centrais de ajuda escritos pela Gabriella.">
+  <section class="conteiner topo">
+    <h1 class="titulo-gigante" data-entrada><TextoAnimado texto="Trabalhos" /></h1>
+    <div class="topo__linha" data-entrada-depois>
+      <p class="intro">{perfil.trabalhos.intro}</p>
+      <div class="pilulas" role="group" aria-label="Filtrar por formato" data-filtros>
+        <button class="pilula" type="button" aria-pressed="true" data-filtro="todos">Todos</button>
+        {
+          presentes.map((g) => (
+            <button class="pilula" type="button" aria-pressed="false" data-filtro={g}>
+              {g}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="fundo-preto">
+    <p class="contagem conteiner" aria-live="polite" data-contagem>{trabalhos.length} trabalhos</p>
+    <div class="conteiner grade" data-grade>
+      {trabalhos.map((t) => <Peca trabalho={t} />)}
+    </div>
+  </section>
+
+  <section class="conteiner secao fim">
+    <h2 class="titulo-secao">Precisa de um texto parecido?</h2>
+    <a class="botao" href={`${url('')}#briefing`}>Mandar um briefing</a>
+  </section>
+</Base>
+
+<script>
+  import gsap from 'gsap';
+
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const grade = document.querySelector<HTMLElement>('[data-grade]');
+  const contagem = document.querySelector<HTMLElement>('[data-contagem]');
+  const pecas = Array.from(document.querySelectorAll<HTMLElement>('[data-grade] [data-grupo]'));
+
+  botoes.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const filtro = botao.dataset.filtro ?? 'todos';
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+      const visiveis = pecas.filter((p) => filtro === 'todos' || p.dataset.grupo === filtro);
+      pecas.forEach((p) => (p.hidden = !visiveis.includes(p)));
+      if (grade) grade.dataset.filtrado = filtro === 'todos' ? 'nao' : 'sim';
+      if (contagem) contagem.textContent = visiveis.length === 1 ? '1 trabalho' : `${visiveis.length} trabalhos`;
+      if (!reduzir) {
+        gsap.fromTo(
+          visiveis,
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.05, clearProps: 'all' },
+        );
+      }
+    });
+  });
+</script>
+
+<style>
+  .topo {
+    padding-block: clamp(32px, 6vw, 80px) clamp(40px, 6vw, 72px);
+  }
+  .topo h1 {
+    font-size: clamp(56px, 10vw, 168px);
+  }
+  .topo__linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: clamp(28px, 4vw, 48px);
+  }
+  .topo .intro {
+    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  }
+  .contagem {
+    margin: 0 auto;
+    padding-top: clamp(40px, 5vw, 64px);
+    font-size: 0.9375rem;
+    color: var(--rosa);
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 56px 32px;
+    padding-block: 24px clamp(64px, 9vw, 120px);
+  }
+  @media (max-width: 900px) {
+    .grade {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+  .fim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .fim h2 {
+    max-width: 16ch;
+  }
+</style>

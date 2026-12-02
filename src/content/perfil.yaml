@@ -1,0 +1,61 @@
+# Textos fixos do site. Trechos entre colchetes ainda precisam de dados reais.
+gabriella:
+  nome: Gabriella
+  sobrenome: "[Sobrenome]"
+  cargo: Copywriter e analista de marketing e conteúdo
+  cidade: "[Cidade], [estado]"
+  email: "email@exemplo.com"
+  linkedin: "https://www.linkedin.com/"
+  curriculo: "#"
+
+  home:
+    titulo: Uma ideia. Todos os formatos.
+    intro: Sou Gabriella, copywriter e analista de marketing e conteúdo. Pego o que a sua empresa precisa dizer e escrevo do jeito que cada canal pede.
+    sobreResumo: Trabalhei [X anos] numa agência escrevendo para empresas de seis setores diferentes.
+
+  trabalhos:
+    intro: Textos que escrevi na [nome da agência] para empresas de construção, educação, saúde, finanças, varejo e contabilidade. Cada peça abre o case completo, com o pedido, o processo e o resultado.
+
+  sobre:
+    titulo: Oi, eu sou a Gabriella.
+    intro: Copywriter e analista de marketing e conteúdo. Escrevo para empresas que precisam explicar o que fazem para quem ainda não as conhece, e depois olho os números para saber se deu certo.
+    historia:
+      - Entrei na [nome da agência] em [ano] para escrever posts. Em pouco tempo, estava escrevendo sites, artigos, e-mails e centrais de ajuda para clientes de seis setores diferentes, às vezes na mesma semana.
+      - Escrever para uma construtora de manhã e para uma clínica à tarde me obrigou a criar um método. Antes de qualquer frase, entender o negócio e o que o leitor quer saber.
+      - Com o tempo, passei a cuidar também da análise. Hoje acompanho o que foi lido, clicado e ignorado, e levo isso para o próximo texto.
+    servicos:
+      - nome: Sites e landing pages
+        descricao: Textos que respondem o que o visitante veio perguntar e levam ao próximo passo.
+      - nome: Blog e SEO
+        descricao: Pautas a partir do que o público pesquisa, e artigos que alguém lê até o fim.
+      - nome: E-mail marketing
+        descricao: Réguas, newsletters e campanhas, com assunto, pré-header e corpo pensados juntos.
+      - nome: Redes sociais
+        descricao: Posts e carrosséis na voz da marca, no tempo de quem está rolando o feed.
+      - nome: Centrais de ajuda
+        descricao: Respostas curtas para as dúvidas que chegam todo dia, sem termo técnico.
+      - nome: Análise de conteúdo
+        descricao: Relatórios de desempenho e o que mudar no mês seguinte por causa deles.
+    trajetoria:
+      - periodo: "[ano]–hoje"
+        cargo: Analista de marketing e conteúdo
+        lugar: "[nome da agência]"
+      - periodo: "[ano]–[ano]"
+        cargo: Copywriter
+        lugar: "[nome da agência]"
+      - periodo: "[ano]"
+        cargo: "[Graduação]"
+        lugar: "[instituição]"
+    ferramentas:
+      - WordPress
+      - RD Station
+      - Mailchimp
+      - Semrush
+      - Google Analytics
+      - Search Console
+      - Canva
+      - Notion
+
+  briefing:
+    titulo: Qual é a sua ideia?
+    texto: Conta o que você precisa dizer e para quem. Eu respondo em até dois dias úteis com os formatos que fazem sentido.
