@@ -14,7 +14,7 @@
   --linha-papel: #dcc8d0;
 
   --fonte: 'Schibsted Grotesk Variable', system-ui, sans-serif;
-  --largura: 1280px;
+  --largura: 1440px;
   --margem: clamp(20px, 4vw, 40px);
   --secao: clamp(56px, 8vw, 104px);
   --raio: 6px;
